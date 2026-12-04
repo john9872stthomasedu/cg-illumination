@@ -34,7 +34,7 @@ void main() {
     vec3 N = normalize(normal);
     vec3 L = normalize(light_positions[0] - world_pos.xyz);
     diffuse_illum = light_colors[0] * max(dot(N, L), 0.0);
-    vec3 R = normalize(2.0 * max(dot(N, L), 0.0) * N - L);
+    vec3 R = normalize(2.0 * dot(N, L) * N - L);
     vec3 V = normalize(camera_position - world_pos.xyz);
     specular_illum = light_colors[0] * pow(max(dot(R, V), 0.0), mat_shininess);
 
