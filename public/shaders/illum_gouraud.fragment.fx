@@ -21,5 +21,5 @@ void main() {
     vec3 model_color = mat_color * texture(mat_texture, model_uv).rgb; // Ka
     
     // Color
-    FragColor = vec4(ambient * model_color, 1.0); // Ka
+    FragColor = vec4((ambient * model_color) + (diffuse_illum) + (specular_illum), 1.0); // Ka
 }

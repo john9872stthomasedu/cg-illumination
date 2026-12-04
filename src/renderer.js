@@ -121,6 +121,10 @@ class Renderer {
         });
     }
 
+    createScene1(scene_idx){
+        //this is how we make new scenes, add this to some list or something and it will appear in the dropdown
+    }
+
     updateShaderUniforms(scene_idx, shader) {
         let current_scene = this.scenes[scene_idx];
         shader.setVector3('camera_position', current_scene.camera.position);
