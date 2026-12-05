@@ -8,6 +8,8 @@ import { RawTexture } from '@babylonjs/core/Materials/Textures/rawTexture';
 import { Color3, Color4 } from '@babylonjs/core/Maths/math.color';
 import { Vector2, Vector3 } from '@babylonjs/core/Maths/math.vector';
 
+import { KeyboardEventTypes } from "@babylonjs/core/Events/keyboardEvents";
+
 const BASE_URL = import.meta.env.BASE_URL || '/';
 
 class Renderer {
@@ -109,11 +111,40 @@ class Renderer {
         box.material = materials['illum_' + this.shading_alg];
         current_scene.models.push(box);
 
+        let input = {};
+        scene.onKeyboardObservable.add((kbInfo) => {
+            const key = kbInfo.event.key.toLowerCase();
+            if (kbInfo.type === KeyboardEventTypes.KEYDOWN) {
+                input[key] = true;
+            } else if (kbInfo.type === KeyboardEventTypes.KEYUP) {
+                input[key] = false;
+            }
+        });
 
         // Animation function - called before each frame gets rendered
         scene.onBeforeRenderObservable.add(() => {
             // update models and lights here (if needed)
             // ...
+
+            if (input["a"]) {
+                current_scene.lights[this.active_light].position.x -= 0.1;
+            }
+            if (input["d"]) {
+                current_scene.lights[this.active_light].position.x += 0.1;
+            }
+            if (input["f"]) {
+                current_scene.lights[this.active_light].position.y -= 0.1;
+            }
+            if (input["r"]) {
+                current_scene.lights[this.active_light].position.y += 0.1;
+            }
+            if (input["w"]) {
+                current_scene.lights[this.active_light].position.z -= 0.1;
+            }
+            if (input["s"]) {
+                current_scene.lights[this.active_light].position.z += 0.1;
+            }
+            
 
             // update uniforms in shader programs
             this.updateShaderUniforms(scene_idx, materials['illum_' + this.shading_alg]);
@@ -132,7 +163,7 @@ class Renderer {
         shader.setInt('num_lights', current_scene.lights.length);
 
         shader.setInt('active_light', this.active_light);
-        
+
         let light_positions = [];
         let light_colors = [];
         current_scene.lights.forEach((light) => {
