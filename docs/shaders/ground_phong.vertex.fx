@@ -26,13 +26,23 @@ void main() {
     // Get initial position of vertex (prior to height displacement)
     vec4 world_pos = world * vec4(position, 1.0);
 
+    float d = 2.0 * height_scalar * (texture(heightmap, uv).r - 0.5);
+    vec3 vertex = vec3(world_pos.x, world_pos.y + d, world_pos.z);
+
+    vec2 step = 1.0 / texture_scale;
+    vec3 neighbor1_pos = vec3(world_pos.x, world_pos.y + 2.0 * height_scalar * (texture(heightmap, clamp(uv + vec2(0, step.y), 0.0, 1.0)).r - 0.5), world_pos.z + step.y * ground_size.y);
+    vec3 neighbor2_pos = vec3(world_pos.x + step.x * ground_size.x, world_pos.y + 2.0 * height_scalar * (texture(heightmap, clamp(uv + vec2(step.x, 0), 0.0, 1.0)).r - 0.5), world_pos.z);
+    vec3 tangent = neighbor1_pos - vertex;
+    vec3 bitangent = neighbor2_pos - vertex;
+    vec3 normal = normalize(cross(tangent, bitangent));
+
     // Pass vertex position onto the fragment shader
-    model_position = world_pos.xyz;
+    model_position = vertex;
     // Pass vertex normal onto the fragment shader
-    model_normal = vec3(0.0, 1.0, 0.0);
+    model_normal = normal;
     // Pass vertex texcoord onto the fragment shader
     model_uv = uv;
 
     // Transform and project vertex from 3D world-space to 2D screen-space
-    gl_Position = projection * view * world_pos;
+    gl_Position = projection * view * vec4(vertex, 1.0);
 }
