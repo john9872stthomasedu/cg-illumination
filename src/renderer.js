@@ -130,6 +130,9 @@ class Renderer {
         shader.setVector3('camera_position', current_scene.camera.position);
         shader.setColor3('ambient', current_scene.scene.ambientColor);
         shader.setInt('num_lights', current_scene.lights.length);
+
+        shader.setInt('active_light', this.active_light);
+        
         let light_positions = [];
         let light_colors = [];
         current_scene.lights.forEach((light) => {
