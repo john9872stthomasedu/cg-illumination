@@ -21,15 +21,23 @@ uniform int num_lights;
 uniform vec3 light_positions[8];
 uniform vec3 light_colors[8]; // Ip
 
+uniform int active_light;
+
 // Output
 out vec2 model_uv;
 out vec3 diffuse_illum;
 out vec3 specular_illum;
 
 void main() {
+    vec4 world_pos = world * vec4(position, 1.0);
+
     // Pass diffuse and specular illumination onto the fragment shader
-    diffuse_illum = light_colors[0]*(normal);
-    specular_illum = vec3(0.0, 0.0, 0.0);
+    vec3 N = normalize(normal);
+    vec3 L = normalize(light_positions[active_light] - world_pos.xyz);
+    diffuse_illum = light_colors[active_light] * max(dot(N, L), 0.0);
+    vec3 R = normalize(2.0 * dot(N, L) * N - L);
+    vec3 V = normalize(camera_position - world_pos.xyz);
+    specular_illum = light_colors[active_light] * pow(max(dot(R, V), 0.0), mat_shininess);
 
     // Pass vertex texcoord onto the fragment shader
     model_uv = uv;
