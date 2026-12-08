@@ -233,10 +233,10 @@ class Renderer {
             -1, 2.5, 0
         ];
         doublePyramid.metadata = {
-            mat_color: new Color3(1, 1, 0.88),
+            mat_color: new Color3(1, 0.8, 0.22),
             mat_texture: white_texture,
             mat_specular: new Color3(0.8, 0.8, 0.8),
-            mat_shininess: 16,
+            mat_shininess: 32,
             texture_scale: new Vector2(1.0, 1.0)
         }
         let indices = [
@@ -264,24 +264,28 @@ class Renderer {
         let vertex_data = new VertexData();
         vertex_data.positions = vertex_positions;
         vertex_data.indices = indices;
+        vertex_data.normals = [
+            
+        ];
         vertex_data.applyToMesh(doublePyramid);
         doublePyramid.material = materials['illum_' + this.shading_alg];
+        
         current_scene.models.push(doublePyramid);
 
         // Create Lights
         let light0 = new PointLight('light0', new Vector3(0.0, 1.5, 5.0), scene);
-        light0.diffuse = new Color3(1.0, 0.0, 0.0);        
-        light0.specular = new Color3(1.0, 0.0, 0.0);
+        light0.diffuse = new Color3(1.0, 0.2, 0.2);        
+        light0.specular = new Color3(1.0, 0.2, 0.2);
         current_scene.lights.push(light0);
 
         let light1 = new PointLight('light1', new Vector3(0.0, 1.5, -5.0), scene);
-        light1.diffuse = new Color3(0.0, 1.0, 0.0);        
-        light1.specular = new Color3(0.0, 1.0, 0.0);
+        light1.diffuse = new Color3(0.2, 1.0, 0.2);        
+        light1.specular = new Color3(0.2, 1.0, 0.2);
         current_scene.lights.push(light1);
 
         let light2 = new PointLight('light2', new Vector3(5.0, 1.5, 0.0), scene);
-        light2.diffuse = new Color3(0.0, 0.0, 1.0);        
-        light2.specular = new Color3(0.0, 0.0, 1.0);
+        light2.diffuse = new Color3(0.2, 0.2, 1.0);        
+        light2.specular = new Color3(0.2, 0.2, 1.0);
         current_scene.lights.push(light2);
 
         let light3 = new PointLight('light3', new Vector3(-5.0, 1.5, 0.0), scene);
@@ -289,10 +293,38 @@ class Renderer {
         light3.specular = new Color3(1.0, 1.0, 1.0);
         current_scene.lights.push(light3);
 
+        let input = {};
+        scene.onKeyboardObservable.add((kbInfo) => {
+            const key = kbInfo.event.key.toLowerCase();
+            if (kbInfo.type === KeyboardEventTypes.KEYDOWN) {
+                input[key] = true;
+            } else if (kbInfo.type === KeyboardEventTypes.KEYUP) {
+                input[key] = false;
+            }
+        });
+
         // Animation function - called before each frame gets rendered
         scene.onBeforeRenderObservable.add(() => {
             // update models and lights here (if needed)
             // ...
+            if (input["a"]) {
+                current_scene.lights[this.active_light].position.x -= 0.1;
+            }
+            if (input["d"]) {
+                current_scene.lights[this.active_light].position.x += 0.1;
+            }
+            if (input["f"]) {
+                current_scene.lights[this.active_light].position.y -= 0.1;
+            }
+            if (input["r"]) {
+                current_scene.lights[this.active_light].position.y += 0.1;
+            }
+            if (input["w"]) {
+                current_scene.lights[this.active_light].position.z -= 0.1;
+            }
+            if (input["s"]) {
+                current_scene.lights[this.active_light].position.z += 0.1;
+            }
 
             // update uniforms in shader programs
             this.updateShaderUniforms(scene_idx, materials['illum_' + this.shading_alg]);
@@ -402,10 +434,38 @@ class Renderer {
         light2.specular = new Color3(1.0, 1.0, 1.0);
         current_scene.lights.push(light2);
 
+        let input = {};
+        scene.onKeyboardObservable.add((kbInfo) => {
+            const key = kbInfo.event.key.toLowerCase();
+            if (kbInfo.type === KeyboardEventTypes.KEYDOWN) {
+                input[key] = true;
+            } else if (kbInfo.type === KeyboardEventTypes.KEYUP) {
+                input[key] = false;
+            }
+        });
+
         // Animation function - called before each frame gets rendered
         scene.onBeforeRenderObservable.add(() => {
             // update models and lights here (if needed)
             // ...
+            if (input["a"]) {
+                current_scene.lights[this.active_light].position.x -= 0.1;
+            }
+            if (input["d"]) {
+                current_scene.lights[this.active_light].position.x += 0.1;
+            }
+            if (input["f"]) {
+                current_scene.lights[this.active_light].position.y -= 0.1;
+            }
+            if (input["r"]) {
+                current_scene.lights[this.active_light].position.y += 0.1;
+            }
+            if (input["w"]) {
+                current_scene.lights[this.active_light].position.z -= 0.1;
+            }
+            if (input["s"]) {
+                current_scene.lights[this.active_light].position.z += 0.1;
+            }
 
             // update uniforms in shader programs
             this.updateShaderUniforms(scene_idx, materials['illum_' + this.shading_alg]);
