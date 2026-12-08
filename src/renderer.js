@@ -240,16 +240,16 @@ class Renderer {
             texture_scale: new Vector2(1.0, 1.0)
         }
         let indices = [
-            0, 2, 4,
-            4, 6, 0,
-            0, 8, 1,
-            1, 8, 2,
-            2, 8, 3,
-            3, 8, 4,
-            4, 8, 5,
-            5, 8, 6,
-            6, 8, 7,
-            7, 8, 0,
+            0, 4, 2,
+            4, 0, 6,
+            0, 1, 8,
+            1, 2, 8,
+            2, 3, 8,
+            3, 4, 8,
+            4, 5, 8,
+            5, 6, 8,
+            6, 7, 8,
+            7, 0, 8,
             9, 8, 10,
             10, 8, 11,
             11, 8, 12,
@@ -261,12 +261,22 @@ class Renderer {
             9, 11, 13,
             13, 15, 9,
         ];
+
+        let new_positions = [];
+        let new_indices = [];
+        for (let i = 0; i < indices.length; i++) {
+            let index = indices[i] * 3;
+            new_positions.push(vertex_positions[index], vertex_positions[index + 1], vertex_positions[index + 2]);
+            new_indices.push(i);
+        }
+
         let vertex_data = new VertexData();
-        vertex_data.positions = vertex_positions;
-        vertex_data.indices = indices;
-        vertex_data.normals = [
-            
-        ];
+        vertex_data.positions = new_positions;
+        vertex_data.indices = new_indices;
+        let normals = [];
+        VertexData.ComputeNormals(new_positions, new_indices, normals);
+        vertex_data.normals = normals;
+
         vertex_data.applyToMesh(doublePyramid);
         doublePyramid.material = materials['illum_' + this.shading_alg];
         
